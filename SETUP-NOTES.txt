@@ -1,0 +1,27 @@
+KOLIYA SCHOOL WEBSITE - SUPABASE TEST BUILD
+
+Files added:
+- supabase.js: browser-safe Supabase URL + publishable key
+- notices.js: loads published notices on the homepage
+- admin.html and admin.js: admin sign-in and notice management
+- index.html: adds a Notices section and navigation link
+
+IMPORTANT SECURITY:
+- Never put sb_secret_... or service_role keys in frontend files.
+- You pasted a Secret key into chat. Rotate/revoke that key in Supabase before continuing.
+- The frontend uses only the sb_publishable_... key.
+- Keep public sign-ups disabled. Only manually approved accounts should exist.
+- The current SQL policies use public.is_school_admin() to restrict notice writes.
+
+TESTING:
+1. Upload all files in this package to the same folder/repository root.
+2. Open index.html through a web server/host (ES modules may not work from file://).
+3. Open admin.html on the same host and sign in with the Supabase admin account.
+4. Create a draft, then publish a test notice. Check that it appears on the homepage.
+
+This is a test implementation. Before a real school launch, add stronger admin authorization checks, review all RLS policies, enable backups and use HTTPS hosting. Do not store student personal data in notices.
+
+POLICY PERMISSION PATCH:
+Because the public homepage policy calls public.is_school_admin() in its condition, allow the anon role to execute this safe boolean-check function (it returns false for visitors who are not signed in). Run this once in Supabase SQL Editor:
+
+GRANT EXECUTE ON FUNCTION public.is_school_admin() TO anon, authenticated;

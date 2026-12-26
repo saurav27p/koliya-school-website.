@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>School Admin | Koliya English Boarding High School</title>
+  <style>
+    *{box-sizing:border-box} body{margin:0;padding:24px;background:#07111f;color:#f5f7fb;font:16px/1.5 Arial,sans-serif} .wrap{width:min(760px,100%);margin:36px auto} .panel{padding:24px;border:1px solid #26384d;border-radius:16px;background:#0d1b2c;margin:18px 0} h1,h2{font-family:Arial,sans-serif} h1{font-size:clamp(1.8rem,5vw,2.5rem)} label{display:block;margin:14px 0 6px;color:#c8d4e2} input,textarea,select{width:100%;padding:12px;border:1px solid #40536a;border-radius:8px;background:#07111f;color:white;font:inherit} textarea{min-height:130px;resize:vertical} button{padding:11px 16px;border:0;border-radius:8px;background:#9bdcff;color:#07111f;font-weight:700;cursor:pointer;margin:12px 8px 0 0} button.secondary{background:#26384d;color:white} button.danger{background:#7c3038;color:white} .muted{color:#9aaabd}.hidden{display:none!important}.notice-row{padding:16px 0;border-top:1px solid #26384d}.notice-row h3{margin:0 0 5px}.status{font-size:.8rem;color:#9bdcff}.message{min-height:24px;color:#9bdcff;overflow-wrap:anywhere}.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap} a{color:#9bdcff}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="muted"><a href="index.html">← View school website</a></p>
+    <h1>Koliya School Admin</h1>
+    <p class="muted">Sign in to publish and manage school notices.</p>
+    <section id="loginPanel" class="panel">
+      <h2>Admin sign in</h2>
+      <form id="loginForm">
+        <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Sign in</button>
+      </form>
+      <p id="loginMessage" class="message" role="status"></p>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="topline"><h2>Manage notices</h2><button id="signOut" class="secondary" type="button">Sign out</button></div>
+      <section class="panel">
+        <h2 id="formTitle">Create a notice</h2>
+        <form id="noticeForm">
+          <input id="noticeId" type="hidden">
+          <label for="noticeTitle">Title</label><input id="noticeTitle" maxlength="160" required>
+          <label for="noticeBody">Message</label><textarea id="noticeBody" maxlength="10000" required></textarea>
+          <label for="noticeStatus">Status</label><select id="noticeStatus"><option value="draft">Save as draft</option><option value="published">Publish on website</option></select>
+          <button type="submit">Save notice</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button>
+        </form>
+        <p id="saveMessage" class="message" role="status"></p>
+      </section>
+      <section class="panel"><h2>Existing notices</h2><div id="noticeList"><p class="muted">Loading…</p></div></section>
+    </section>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
